@@ -37,3 +37,6 @@ panic = "abort"                              # Higher performance by disabling p
 strip = true                                 # Ensures debug symbols are removed.
 trim-paths = "all"                           # Removes potentially privileged information from your binaries.
 rustflags = ["-Cdebuginfo=0", "-Zthreads=8"] # Better compile performance.
+
+[target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
+tauri-plugin-single-instance = "2"
