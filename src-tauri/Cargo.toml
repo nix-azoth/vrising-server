@@ -7,12 +7,7 @@ description = "Configure and manage V Rising servers"
 authors = ["Nix Azoth"]
 edition = "2024"
 
-# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
-
 [lib]
-# The `_lib` suffix may seem redundant but it is necessary
-# to make the lib name unique and wouldn't conflict with the bin name.
-# This seems to be only an issue on Windows, see https://github.com/rust-lang/cargo/issues/8519
 name = "vrising_server_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
@@ -29,6 +24,10 @@ tauri-plugin-process = "2"
 [profile.dev]
 incremental = true                           # Compile your binary in smaller steps.
 rustflags = ["-Zthreads=8"]                  # Better compile performance.
+debug = "line-tables-only"                   # Keeps file names and line numbers in backtraces.
+
+[profile.dev.package."*"]
+debug = false                                # Generates no debug information for dependencies.
 
 [profile.release]
 codegen-units = 1                            # Allows LLVM to perform better optimization.
