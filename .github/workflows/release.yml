@@ -1,0 +1,36 @@
+name: publish
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [release]
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish-tauri:
+    permissions:
+      contents: write
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+      - uses: dtolnay/rust-toolchain@nightly
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: './src-tauri -> target'
+      - run: bun install --frozen-lockfile
+      - uses: tauri-apps/tauri-action@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        with:
+          tagName: vrising-server-v__VERSION__
+          releaseName: 'vrising-server v__VERSION__'
+          releaseBody: 'Download the installer below.'
+          generateReleaseNotes: true
+          releaseDraft: true
+          updaterJsonPreferNsis: true
