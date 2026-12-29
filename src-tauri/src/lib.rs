@@ -14,6 +14,7 @@ pub fn run() {
         .plugin(tauri_plugin_window_state::Builder::new()
             .with_state_flags(
                 StateFlags::all()
+                    - StateFlags::VISIBLE
                     - StateFlags::DECORATIONS
             )
             .build())
