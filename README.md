@@ -72,12 +72,12 @@ src-tauri/src/
 
 ## Como o servidor funciona
 
-| Item | Local |
-| --- | --- |
-| Configurações do host (nome, portas, RCON) | `<dados>/Settings/ServerHostSettings.json` |
-| Regras do jogo | `<dados>/Settings/ServerGameSettings.json` |
-| Saves | `<dados>/Saves/` |
-| Padrões do jogo (não editar) | `VRisingServer_Data/StreamingAssets/Settings/` |
+| Item                                       | Local                                          |
+| ------------------------------------------ | ---------------------------------------------- |
+| Configurações do host (nome, portas, RCON) | `<dados>/Settings/ServerHostSettings.json`     |
+| Regras do jogo                             | `<dados>/Settings/ServerGameSettings.json`     |
+| Saves                                      | `<dados>/Saves/`                               |
+| Padrões do jogo (não editar)               | `VRisingServer_Data/StreamingAssets/Settings/` |
 
 `<dados>` é a pasta passada ao servidor em `-persistentDataPath`. Variáveis de ambiente `VR_*` e parâmetros de linha de comando têm prioridade sobre os JSON.
 
