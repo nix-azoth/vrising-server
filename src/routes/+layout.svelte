@@ -1,14 +1,14 @@
 <script lang="ts">
-    import {onMount} from "svelte";
-    import {getCurrentWindow} from "@tauri-apps/api/window";
+	import { onMount } from 'svelte';
+	import { getCurrentWindow } from '@tauri-apps/api/window';
 
-    onMount(() => {
-        getCurrentWindow().show()
-    });
+	onMount(() => {
+		getCurrentWindow().show();
+	});
 
-    let { children } = $props();
+	let { children } = $props();
 </script>
 
 <main>
-    {@render children()}
+	{@render children()}
 </main>
