@@ -13,77 +13,20 @@
     });
 </script>
 
-<header class="titlebar">
-    <div class="drag" data-tauri-drag-region></div>
-
-    <button aria-label="Minimizar" onclick={() => window.minimize()}>
-        <svg viewBox="0 0 10 10"><path d="M0 5h10" /></svg>
+{#snippet control(label: string, path: string, action: () => void, hover = 'hover:bg-white/8')}
+    <button aria-label={label} onclick={action} class="grid w-11.5 place-items-center {hover}">
+        <svg viewBox="0 0 10 10" class="size-2.5 fill-none stroke-current"><path d={path} /></svg>
     </button>
+{/snippet}
 
-    <button
-            aria-label={maximized ? "Restaurar" : "Maximizar"}
-            onclick={() => window.toggleMaximize()}
-    >
-        <svg viewBox="0 0 10 10">
-            {#if maximized}
-                <path d="M.5 2.5h7v7h-7z M2.5 2.5v-2h7v7h-2" />
-            {:else}
-                <path d="M.5.5h9v9h-9z" />
-            {/if}
-        </svg>
-    </button>
+<header class="flex h-8 shrink-0 text-(--titlebar-fg,#e8e2e6) select-none">
+    <div class="flex-1" data-tauri-drag-region></div>
 
-    <button class="stop" aria-label="Fechar" onclick={() => window.close()}>
-        <svg viewBox="0 0 10 10"><path d="M0 0l10 10M10 0L0 10" /></svg>
-    </button>
+    {@render control('Minimizar', 'M0 5h10', () => window.minimize())}
+    {@render control(
+        maximized ? 'Restaurar' : 'Maximizar',
+        maximized ? 'M.5 2.5h7v7h-7z M2.5 2.5v-2h7v7h-2' : 'M.5.5h9v9h-9z',
+        () => window.toggleMaximize()
+    )}
+    {@render control('Fechar', 'M0 0l10 10M10 0L0 10', () => window.close(), 'hover:bg-[#c42b1c] hover:text-white')}
 </header>
-
-<style>
-    .titlebar {
-        display: flex;
-        height: 32px;
-        flex-shrink: 0;
-        user-select: none;
-        background: transparent;
-        color: var(--titlebar-fg, #e8e2e6);
-    }
-
-    .drag {
-        flex: 1;
-        display: flex;
-        align-items: center;
-        padding-left: 12px;
-        font-size: 12px;
-    }
-
-    button {
-        width: 46px;
-        display: grid;
-        place-items: center;
-        border: 0;
-        padding: 0;
-        background: transparent;
-        color: inherit;
-    }
-
-    button:hover {
-        background: rgb(255 255 255 / 0.08);
-    }
-
-    button:focus-visible {
-        outline: 1px solid currentColor;
-        outline-offset: -3px;
-    }
-
-    .stop:hover {
-        background: #c42b1c;
-        color: #fff;
-    }
-
-    svg {
-        width: 10px;
-        height: 10px;
-        fill: none;
-        stroke: currentColor;
-    }
-</style>
