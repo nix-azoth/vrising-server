@@ -27,8 +27,15 @@
 		}
 	},
 	"bundle": {
+		"publisher": "Nix Azoth",
+		"shortDescription": "Gerenciador de servidores V Rising",
 		"active": true,
-		"targets": "all",
+		"targets": "nsis",
+		"windows": {
+			"nsis": {
+				"languages": ["PortugueseBR"]
+			}
+		},
 		"createUpdaterArtifacts": true,
 		"icon": [
 			"icons/32x32.png",
