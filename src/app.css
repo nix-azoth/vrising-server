@@ -1,33 +1,33 @@
 @import 'tailwindcss';
 
 @theme static {
-    --color-night: #0b0a10;
-    --color-crimson: #a3162e;
-    --color-silver: #cfe0f2;
-    --color-muted: #9a96a6;
+	--color-night: #0b0a10;
+	--color-crimson: #a3162e;
+	--color-silver: #cfe0f2;
+	--color-muted: #9a96a6;
 
-    --font-sans: 'Segoe UI', system-ui, sans-serif;
-    --font-heading: 'Cinzel', serif;
+	--font-sans: 'Segoe UI', system-ui, sans-serif;
+	--font-heading: 'Cinzel', serif;
 }
 
 @custom-variant current (&[aria-current='page']);
 
 @layer base {
-    :focus-visible {
-        outline: 2px solid var(--color-silver);
-        outline-offset: -2px;
-    }
+	:focus-visible {
+		outline: 2px solid var(--color-silver);
+		outline-offset: -2px;
+	}
 
-    body {
-        overflow: hidden;
-        background: var(--color-night);
-        color: var(--color-silver);
-        line-height: normal;
-    }
+	body {
+		overflow: hidden;
+		background: var(--color-night);
+		color: var(--color-silver);
+		line-height: normal;
+	}
 
-    h1 {
-        font-family: var(--font-heading);
-        font-weight: 600;
-        font-size: 2rem;
-    }
+	h1 {
+		font-family: var(--font-heading);
+		font-weight: 600;
+		font-size: 2rem;
+	}
 }
