@@ -1,14 +1,8 @@
 <script lang="ts">
     import { page } from '$app/state';
     import logo from '#lib/assets/logo.png';
-    import { Server, SlidersHorizontal, CalendarClock, Activity, Settings } from '@lucide/svelte';
-
-    const links = [
-        { href: '/servers',  label: 'Servidores',    icon: Server            },
-        { href: '/settings', label: 'Configurações', icon: SlidersHorizontal },
-        { href: '/schedule', label: 'Agenda',        icon: CalendarClock     },
-        { href: '/monitor',  label: 'Monitor',       icon: Activity          }
-    ];
+    import { Server, Settings } from '@lucide/svelte';
+    import {links} from "#lib/api/navigation.ts";
 </script>
 
 {#snippet item(href: string, label: string, Icon: typeof Server)}

@@ -7,9 +7,21 @@
 	import background from '#lib/assets/background.jpg';
 	import Sidebar from "#lib/components/Sidebar.svelte";
 	import Titlebar from "#lib/components/Titlebar.svelte";
+	import {listen} from "@tauri-apps/api/event";
+	import {goto} from "$app/navigation";
+	import {invoke} from "@tauri-apps/api/core";
+	import {links} from "#lib/api/navigation.ts";
 
 	onMount(() => {
 		getCurrentWindow().show();
+
+		const unlisten = listen<string>("navigate", (event) => goto(event.payload));
+		const pages = links.map(({ href, label }) => ({ route: href, label }));
+		invoke("set_tray_pages", { pages });
+
+		return () => {
+			unlisten.then((stop) => stop());
+		};
 	});
 
 	let { children } = $props();
